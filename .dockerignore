@@ -9,7 +9,6 @@ data/sim_laps.csv
 data/bmrcl-ridership-hourly
 data/bmrcl-gtfs
 data/demo_store.json
-web/control
 # Secrets never go into the image
 .env
 *.key

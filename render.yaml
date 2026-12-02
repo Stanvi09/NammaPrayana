@@ -1,20 +1,23 @@
-# Render Blueprint for NammaPrayana.
-# Render builds the container from the Dockerfile in this folder, which runs: python run.py --prod
-# Render sets PORT itself; the Dockerfile already passes it to run.py.
+# Render Blueprint for NammaPrayana: the DEMO version, with everything on.
+#   * 3D simulation at /sim, passenger app at /app, staff login at /app#staff
+#   * demo login: any 10-digit mobile number, OTP 123456; staff are approved automatically
+# Render builds the container from the Dockerfile, but runs it in demo mode instead of --prod.
+# (The Dockerfile's own --prod mode, for Google Cloud Run, switches the simulator and logins off.)
 services:
   - type: web
     name: nammaprayana
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
+    dockerCommand: sh -c "python run.py --no-browser --port $PORT"
     plan: free
     region: singapore        # closest Render region to Bengaluru
     autoDeploy: true         # redeploy on every push to main
     envVars:
-      # Private preview password. Render asks you for the value when you create the Blueprint.
-      # Leave it empty (or delete it later in Environment) to open the app to everyone.
+      # The Dockerfile sets NAMMA_PROD=1; 0 turns production mode off so the demo features work.
+      - key: NAMMA_PROD
+        value: "0"
+      # Optional password lock for the whole site (any user name). Recommended: in demo mode anyone
+      # who opens the link can log in as staff with OTP 123456. Leave empty to keep it open.
       - key: NAMMA_ACCESS_PASSWORD
-        sync: false
-      # Key BMRCL's systems would use to post live train data. Leave empty until then.
-      - key: NAMMA_FEED_KEY
         sync: false
