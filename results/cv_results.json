@@ -1,0 +1,96 @@
+{
+  "no_delay": {
+    "all": {
+      "mae_min": 4.975928362098579,
+      "within_1_min": 0.4688275,
+      "n": 400000
+    },
+    "toggles_on": {
+      "mae_min": 5.877750808655999,
+      "within_1_min": 0.3722979021350894,
+      "n": 338487
+    }
+  },
+  "same_delay_as_now": {
+    "all": {
+      "mae_min": 2.2560179624008843,
+      "within_1_min": 0.6299875,
+      "n": 400000
+    },
+    "toggles_on": {
+      "mae_min": 2.662095967983067,
+      "within_1_min": 0.5627453934715366,
+      "n": 338487
+    }
+  },
+  "model": {
+    "all": {
+      "mae_min": 1.1833063719789643,
+      "within_1_min": 0.8257875,
+      "n": 400000,
+      "range_coverage": 0.8292925,
+      "range_width": 3.1163245070583874
+    },
+    "toggles_on": {
+      "mae_min": 1.395633687792497,
+      "within_1_min": 0.7941279871900546,
+      "n": 338487,
+      "range_coverage": 0.8038063500223052,
+      "range_width": 3.4859916933310338
+    }
+  },
+  "ablations": {
+    "without weather + festival flags": {
+      "all": {
+        "mae_min": 1.4843217314325174,
+        "within_1_min": 0.73392,
+        "n": 400000
+      },
+      "toggles_on": {
+        "mae_min": 1.7461364664164456,
+        "within_1_min": 0.6862036060469088,
+        "n": 338487
+      }
+    },
+    "without fault information": {
+      "all": {
+        "mae_min": 1.1833063719789643,
+        "within_1_min": 0.8257875,
+        "n": 400000
+      },
+      "toggles_on": {
+        "mae_min": 1.395633687792497,
+        "within_1_min": 0.7941279871900546,
+        "n": 338487
+      }
+    },
+    "without coach crowding": {
+      "all": {
+        "mae_min": 1.1860442994161005,
+        "within_1_min": 0.82335,
+        "n": 400000
+      },
+      "toggles_on": {
+        "mae_min": 1.3989691688260657,
+        "within_1_min": 0.7912475220614086,
+        "n": 338487
+      }
+    },
+    "without train ahead (leader)": {
+      "all": {
+        "mae_min": 1.201393100133706,
+        "within_1_min": 0.81723,
+        "n": 400000
+      },
+      "toggles_on": {
+        "mae_min": 1.4172688051581552,
+        "within_1_min": 0.7840153388461004,
+        "n": 338487
+      }
+    }
+  },
+  "rows": {
+    "dev": 1904640,
+    "cv": 400000
+  }
+}

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NammaPrayana · Simulation</title>
+<style>
+:root{--bg:#0b1411;--panel:#111c18;--panel2:#16241f;--line:#253a32;--ink:#e8f1ec;--muted:#93a89f;
+  --brand:#16a34a;--brand2:#0e8a4a;--low:#22c55e;--medium:#f59e0b;--high:#ef4444;--purple:#7c3aed;--yellow:#eab308;--pink:#ec4899}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Nirmala UI","Noto Sans Kannada",Roboto,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+/* ---------- top bar */
+#top{height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#0d1915;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand2);display:grid;place-items:center;font-size:13px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+#clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:8px;min-width:90px}
+.seg{display:flex;background:#0f1f1a;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:7px 11px;border-radius:8px;color:var(--muted);font-weight:700;white-space:nowrap}
+.seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px #34574a}
+.btn{border:1px solid #2f4a3f;background:var(--panel2);padding:8px 13px;border-radius:10px;font-weight:700;white-space:nowrap}
+.btn:hover{border-color:#467565}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--brand2);border-color:var(--brand)}
+.btn.red{background:#4a1d1d;border-color:#7f2d2d}.btn.amber{background:#46330f;border-color:#7a5418}
+.btn.big{padding:12px 18px;font-size:15px}
+#play{width:46px;font-size:16px}
+.spacer{flex:1}
+/* ---------- layout */
+#body{position:absolute;top:60px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 330px 0}
+#body.phone{grid-template-columns:1fr 330px 392px}
+#main{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+#main>*{flex:none}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+aside .card{background:var(--panel2);margin-bottom:12px;padding:12px}
+h3{margin:0 0 10px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+h3 .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.row label{flex:1;font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.sw{width:44px;height:26px;border-radius:999px;background:#2b3f37;position:relative;border:0;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#e8f1ec;transition:.15s}
+.sw.on{background:var(--brand)}.sw.on:after{left:21px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+input[type=text],input[type=number],select{background:#0f1f1a;border:1px solid var(--line);border-radius:9px;padding:7px 9px;min-width:0}
+/* ---------- scene */
+#stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#9ec5de}
+#scene{display:block;width:100%;height:auto}
+.mover{transition:transform .26s linear}
+.door{transition:transform .5s ease}
+.hud{position:absolute;pointer-events:none}
+#hudL{left:14px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#hudR{right:14px;top:12px;max-width:46%}
+.pill{background:#0b1411d9;border:1px solid #ffffff22;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;backdrop-filter:blur(4px);display:inline-flex;gap:6px;align-items:center}
+.pill.red{background:#7f1d1dE6}.pill.amber{background:#78350fE6}.pill.green{background:#14532dE6}
+.bubble{background:#0b1411e6;border:1px solid #ffffff26;border-radius:14px;padding:10px 12px;color:#fff;backdrop-filter:blur(4px)}
+.bubble b{font-size:20px}
+.why{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#ffffff1a;white-space:nowrap}
+.chip.rain{background:#1e3a5f}.chip.festival,.chip.crowding{background:#5b3a0a}.chip.fault{background:#6b1d1d}.chip.knock_on{background:#2e2f6b}
+#trainTabs{position:absolute;left:14px;bottom:12px;pointer-events:auto}
+/* ---------- boarding */
+#boarding{display:none;border:2px solid var(--brand);background:#0f2019}
+#boarding h2{margin:0 0 2px;font-size:18px}
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.cbox{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.cbox.women{border-color:#9d2763}
+.cbox h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:#3a1530;color:#fbcfe8}
+.fld{display:flex;align-items:center;gap:6px;margin:6px 0}
+.fld span{flex:1;color:var(--muted);font-size:12.5px}
+.fld input{width:70px;text-align:right;font-size:15px;font-weight:700}
+.quick{display:flex;gap:4px}
+.quick button{flex:1;padding:5px 0;border-radius:7px;border:1px solid var(--line);background:#0f1f1a;font-weight:700;font-size:12px}
+.meter{height:10px;border-radius:6px;background:#0f1f1a;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.after{display:flex;justify-content:space-between;font-weight:800;margin-top:6px;font-size:13px}
+.lvl{font-weight:800;font-size:11px;padding:2px 7px;border-radius:6px}
+.lvl.low{background:#14532d;color:#bbf7d0}.lvl.medium{background:#713f12;color:#fde68a}.lvl.high{background:#7f1d1d;color:#fecaca}
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;opacity:.35;transition:.3s}
+.step.on{opacity:1;border-color:var(--brand)}
+.step b{display:block;margin-bottom:4px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.res div{background:#0f1f1a;border-radius:10px;padding:8px;text-align:center}
+.res .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+/* ---------- model + route */
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--muted);font-weight:700;text-align:right;padding:4px;font-size:11.5px}
+td{text-align:right;padding:5px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.late{color:#fca5a5;font-weight:800}.ok{color:#86efac;font-weight:700}
+#route svg{width:100%;height:auto;display:block}
+#log div{font-size:12.5px;padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px}
+#log div:first-child{border-top:0}
+#log b{color:var(--muted);font-variant-numeric:tabular-nums}
+#phoneWrap{border-left:1px solid var(--line);background:#050a08;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phoneFrame{width:368px;height:calc(100% - 28px);max-height:820px;border-radius:40px;border:10px solid #1d2a25;overflow:hidden;background:#fff;box-shadow:0 20px 60px #0008;transition:box-shadow .3s}
+#phoneFrame.flash{box-shadow:0 0 0 6px var(--brand),0 20px 60px #0008}
+#phoneFrame iframe{width:100%;height:100%;border:0}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#16241f;border:1px solid var(--brand);padding:9px 16px;border-radius:10px;font-weight:700;z-index:30;display:none}
+@keyframes blink{50%{opacity:.25}}
+.blink{animation:blink 1s infinite}
+@keyframes rain{to{transform:translate(-60px,460px)}}
+#rainL{animation:rain .6s linear infinite}
+@media (max-width:1250px){#body.phone{grid-template-columns:1fr 310px 0}#phoneWrap{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="brand"><div class="logo">NP</div><div>NammaPrayana · Simulation<small>Green Line · our model of how the trains move · feeds the app through the data feed</small></div></div>
+  <div id="clock">--:--</div>
+  <button class="btn" id="play" title="Pause / play">⏸</button>
+  <div class="seg" id="speed"><button data-s="slow">🐢 Slow</button><button data-s="normal">Normal</button><button data-s="fast">Fast</button><button data-s="faster">⏩</button></div>
+  <div class="spacer"></div>
+  <select id="startHour" title="Time of day to restart at">
+    <option value="8">08:00 · morning rush</option><option value="13">13:00 · afternoon</option>
+    <option value="18">18:00 · evening rush</option><option value="21">21:00 · night</option></select>
+  <button class="btn" id="restart">↺ Restart</button>
+  <a class="btn" href="/app" target="_blank" style="text-decoration:none;color:var(--ink)">Open app ↗</a>
+</div>
+
+<div id="body">
+  <div id="main">
+    <div id="stage">
+      <svg id="scene" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="hud" id="hudL"></div>
+      <div class="hud" id="hudR"></div>
+      <div class="hud seg" id="trainTabs"><button data-t="G1">Watch G1</button><button data-t="G2">Watch G2</button></div>
+    </div>
+
+    <div class="card" id="boarding"></div>
+
+    <div class="grid2">
+      <div class="card" id="modelCard"></div>
+      <div class="card" id="coachCard"></div>
+    </div>
+    <div class="card" id="route"></div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h3>Weather &amp; crowds <span class="r note">the model reacts instantly</span></h3>
+      <div class="row"><div class="seg" id="rain" style="width:100%"><button data-r="0" style="flex:1">☀️ Clear</button><button data-r="1" style="flex:1">🌧 Rain</button><button data-r="2" style="flex:1">⛈ Heavy</button></div></div>
+      <div class="row"><label>🎉 Festival</label><input type="text" id="festName" value="Dasara" style="width:96px"><button class="sw" id="fest"></button></div>
+      <div class="row"><label>Crowds</label><div class="seg" id="surge"><button data-v="1">Normal</button><button data-v="1.5">Busy</button><button data-v="2.2">Packed</button></div></div>
+    </div>
+
+    <div class="card">
+      <h3>Control <span class="r" id="ctlName">G1</span></h3>
+      <div style="font-weight:700;margin-bottom:6px">Inject a fault on this train</div>
+      <div class="row" style="margin-bottom:8px"><select id="faultKind" style="width:100%">
+        <option value="software">💻 Train software fault</option><option value="signal">🚦 Signal failure</option>
+        <option value="door">🚪 Door fault</option><option value="power">⚡ Power supply fault</option>
+        <option value="track">🛤️ Track / point failure</option><option value="medical">🚑 Passenger medical emergency</option>
+        <option value="generic">⚠️ Other technical fault</option></select></div>
+      <div class="note" style="margin-bottom:6px">Hold it for:</div>
+      <div class="btns" style="margin-bottom:8px">
+        <button class="btn amber" data-hold="2">+2 min</button><button class="btn amber" data-hold="5">+5 min</button>
+        <button class="btn amber" data-hold="10">+10 min</button></div>
+      <div class="btns" style="margin-bottom:12px"><button class="btn red" id="stopBtn">⏹ Stop train</button><button class="btn" id="goBtn">▶ Resume</button></div>
+      <button class="btn primary" id="boardNext" style="width:100%">🧍 Let me board people at its next stop</button>
+      <div class="row" style="margin:12px 0 0"><label>Stop for boarding at every station<div class="note" style="font-weight:400">Both trains wait at each stop for your numbers</div></label><button class="sw" id="every"></button></div>
+    </div>
+
+    <div class="card">
+      <h3>Connecting lines</h3>
+      <div id="lines"></div>
+      <div class="note">Delay the Purple / Yellow Line and see who misses their connection at Majestic and RV Road.</div>
+    </div>
+
+    <div class="card">
+      <h3>Is the model right? <span class="r note" id="accN"></span></h3>
+      <div id="acc" class="note">Waiting for trains to arrive…</div>
+    </div>
+
+    <div class="card"><h3>What happened</h3><div id="log"></div></div>
+  </aside>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================ helpers
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  if (!r.ok) { let m = r.status; try { m = (await r.json()).detail; } catch (e) {} throw new Error(typeof m === "string" ? m : JSON.stringify(m)); }
+  return r.json();
+}
+function toast(t) { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 2200); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const LVL = {low: "#22c55e", medium: "#f59e0b", high: "#ef4444"};
+const KN = ["ಬನಶಂಕರಿ", "ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾಲಯ ರಸ್ತೆ", "ಜಯನಗರ", "ಸೌತ್ ಎಂಡ್ ವೃತ್ತ", "ಲಾಲ್‌ಬಾಗ್", "ನ್ಯಾಷನಲ್ ಕಾಲೇಜ್",
+  "ಕೃಷ್ಣರಾಜೇಂದ್ರ ಮಾರುಕಟ್ಟೆ", "ಚಿಕ್ಕಪೇಟೆ", "ಮೆಜೆಸ್ಟಿಕ್", "ಮಂತ್ರಿ ಸ್ಕ್ವೇರ್ ಸಂಪಿಗೆ ರಸ್ತೆ"];
+const STEP = 1800;            // world pixels between two stations
+const CAPN = 300, NC = 4;
+
+let S = null, watch = "G1", boardingUI = null, animating = false, built = false;
+
+// ============================================================ static scene (built once)
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function rnd(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
+
+function buildScene() {
+  const svg = $("scene"); svg.innerHTML = "";
+  const defs = el("defs", {}, svg);
+  const g1 = el("linearGradient", {id: "sky", x1: 0, y1: 0, x2: 0, y2: 1}, defs);
+  el("stop", {offset: "0", "stop-color": "#8cc0e0", id: "sky0"}, g1); el("stop", {offset: "1", "stop-color": "#dcecf3", id: "sky1"}, g1);
+  const gb = el("linearGradient", {id: "body", x1: 0, y1: 0, x2: 0, y2: 1}, defs);
+  el("stop", {offset: "0", "stop-color": "#f4f6f5"}, gb); el("stop", {offset: "1", "stop-color": "#c9d1cd"}, gb);
+  el("rect", {x: 0, y: 0, width: 1200, height: 470, fill: "url(#sky)"}, svg);
+  // far city (parallax 0.25)
+  const city = el("g", {id: "city", class: "mover"}, svg);
+  for (let i = 0; i < 260; i++) {
+    const w = 50 + rnd(i) * 70, h = 60 + rnd(i + 7) * 150, x = i * 95 - 600;
+    el("rect", {x, y: 300 - h, width: w, height: h, fill: rnd(i + 3) > .5 ? "#a9bfcb" : "#b9cbd4", rx: 3}, city);
+    for (let r = 0; r < Math.floor(h / 26); r++) el("rect", {x: x + 8, y: 300 - h + 10 + r * 26, width: w - 16, height: 6, fill: "#cddbe2", opacity: .7}, city);
+  }
+  // trees + road (parallax 0.6)
+  const near = el("g", {id: "near", class: "mover"}, svg);
+  el("rect", {x: -2000, y: 395, width: 40000, height: 75, fill: "#5b6b63"}, near);
+  for (let i = 0; i < 700; i++) {
+    const x = i * 60 - 900 + rnd(i) * 30;
+    if (rnd(i + 11) > .55) { el("circle", {cx: x, cy: 368 - rnd(i) * 10, r: 18 + rnd(i + 2) * 10, fill: "#3f7d4f"}, near); el("rect", {x: x - 3, y: 370, width: 6, height: 26, fill: "#5a4632"}, near); }
+  }
+  for (let i = 0; i < 400; i++) el("rect", {x: i * 110 - 900, y: 430, width: 50, height: 4, fill: "#e5e7eb", opacity: .6}, near);
+  // world: viaduct, pillars, stations (moves 1:1 with the train)
+  const world = el("g", {id: "world", class: "mover"}, svg);
+  el("rect", {x: -3000, y: 332, width: STEP * 9 + 6000, height: 22, fill: "#b7bdb9"}, world);
+  el("rect", {x: -3000, y: 354, width: STEP * 9 + 6000, height: 6, fill: "#8f9692"}, world);
+  for (let x = -3000; x < STEP * 9 + 3000; x += 170) el("rect", {x: x, y: 360, width: 26, height: 110, fill: "#a3aaa6"}, world);
+  el("rect", {x: -3000, y: 326, width: STEP * 9 + 6000, height: 4, fill: "#4b5563"}, world);
+  for (let s = 0; s < 10; s++) buildStation(world, s);
+  // festival lights + rain are screen-fixed overlays
+  const fest = el("g", {id: "festL", display: "none"}, svg);
+  for (let i = 0; i < 40; i++) el("circle", {cx: 15 + i * 30, cy: 14 + Math.sin(i / 2) * 5, r: 5, fill: ["#f43f5e", "#facc15", "#22c55e", "#38bdf8", "#f97316"][i % 5], class: i % 2 ? "blink" : ""}, fest);
+  // the train (screen-fixed, centre)
+  el("g", {id: "train"}, svg);
+  const doors = el("g", {id: "doors"}, svg);
+  for (let k = 0; k < NC; k++) for (const off of [74, 158]) {
+    const dx = 84 + k * 260 + off;
+    el("rect", {x: dx, y: 216, width: 11, height: 104, fill: "#dfe5e2", stroke: "#8a9690", class: "door dl"}, doors);
+    el("rect", {x: dx + 11, y: 216, width: 11, height: 104, fill: "#dfe5e2", stroke: "#8a9690", class: "door dr"}, doors);
+    el("rect", {x: dx + 3, y: 236, width: 5, height: 30, rx: 2, fill: "#9fb4ab", class: "door dl"}, doors);
+    el("rect", {x: dx + 14, y: 236, width: 5, height: 30, rx: 2, fill: "#9fb4ab", class: "door dr"}, doors);
+  }
+  el("g", {id: "trainTop"}, svg);
+  el("g", {id: "crowd"}, svg);
+  const rain = el("g", {id: "rainWrap", display: "none"}, svg);
+  const rl = el("g", {id: "rainL"}, rain);
+  for (let i = 0; i < 260; i++) { const x = rnd(i) * 1500 - 100, y = rnd(i + 99) * 940 - 470; el("line", {x1: x, y1: y, x2: x - 9, y2: y + 26, stroke: "#dbeafe", "stroke-width": 1.4, opacity: .55}, rl); }
+  el("rect", {id: "dim", x: 0, y: 0, width: 1200, height: 470, fill: "#1e293b", opacity: 0, "pointer-events": "none"}, svg);
+  el("g", {id: "signal"}, svg);
+  built = true;
+}
+
+function buildStation(world, s) {
+  const cx = s * STEP, g = el("g", {}, world);
+  const w = 1320, x0 = cx - w / 2;
+  for (let x = x0 + 30; x < x0 + w; x += 220) el("rect", {x, y: 60, width: 12, height: 270, fill: "#6b7a74"}, g);   // canopy posts
+  el("path", {d: `M${x0} 62 L${x0 + w} 62 L${x0 + w - 30} 36 L${x0 + 30} 36 Z`, fill: "#e9eef0", stroke: "#9aa7a2"}, g);  // roof
+  el("rect", {x: x0, y: 62, width: w, height: 8, fill: "#16a34a"}, g);
+  el("rect", {x: x0 - 20, y: 330, width: w + 40, height: 14, fill: "#d6d3c4"}, g);           // platform slab
+  el("rect", {x: x0 - 20, y: 330, width: w + 40, height: 4, fill: "#facc15"}, g);            // yellow edge
+  // name board
+  const bw = 430;
+  el("rect", {x: cx - 2, y: 70, width: 4, height: 14, fill: "#6b7a74"}, g);
+  el("rect", {x: cx - bw / 2, y: 82, width: bw, height: 62, rx: 8, fill: "#0e7a40", stroke: "#e5f5ec", "stroke-width": 2}, g);
+  const t1 = el("text", {x: cx, y: 107, "text-anchor": "middle", fill: "#fff", "font-size": 17, "font-weight": 700}, g); t1.textContent = KN[s];
+  const t2 = el("text", {x: cx, y: 133, "text-anchor": "middle", fill: "#fff", "font-size": 18, "font-weight": 800}, g); t2.textContent = STATIONS[s] || "";
+  const ic = INTER[s];
+  if (ic) {
+    el("rect", {x: cx + bw / 2 + 12, y: 95, width: 150, height: 36, rx: 18, fill: ic.color}, g);
+    const t3 = el("text", {x: cx + bw / 2 + 87, y: 119, "text-anchor": "middle", fill: ic.color === "#eab308" ? "#111" : "#fff", "font-size": 14, "font-weight": 800}, g);
+    t3.textContent = "⇄ " + ic.line;
+  }
+}
+
+// ============================================================ train drawing
+function drawTrain(t) {
+  const g = $("train"); g.innerHTML = "";
+  const top = $("trainTop"); top.innerHTML = "";
+  if (!t) return;
+  const north = t.direction === 0, CW = 252, GAP = 8, X0 = 600 - (NC * CW + (NC - 1) * GAP) / 2, TOP = 206, H = 116;
+  const doorsOpen = t.state === "at_platform" || t.state === "boarding";
+  for (let k = 0; k < NC; k++) {
+    // coach 1 is the front: on the right going north, on the left going south
+    const c = north ? NC - 1 - k : k, coach = t.coaches[c], x = X0 + k * (CW + GAP);
+    const front = c === 0, tip = front ? (north ? "R" : "L") : "";
+    let d = `M${x} ${TOP + 8} Q${x} ${TOP} ${x + 8} ${TOP} L${x + CW - 8} ${TOP} Q${x + CW} ${TOP} ${x + CW} ${TOP + 8} L${x + CW} ${TOP + H} L${x} ${TOP + H} Z`;
+    if (tip === "R") d = `M${x} ${TOP + 8} Q${x} ${TOP} ${x + 8} ${TOP} L${x + CW - 40} ${TOP} Q${x + CW + 6} ${TOP + 6} ${x + CW + 12} ${TOP + 60} L${x + CW + 12} ${TOP + H} L${x} ${TOP + H} Z`;
+    if (tip === "L") d = `M${x + CW} ${TOP + 8} Q${x + CW} ${TOP} ${x + CW - 8} ${TOP} L${x + 40} ${TOP} Q${x - 6} ${TOP + 6} ${x - 12} ${TOP + 60} L${x - 12} ${TOP + H} L${x + CW} ${TOP + H} Z`;
+    el("path", {d, fill: "url(#body)", stroke: "#7d8a84", "stroke-width": 1.5}, g);
+    el("rect", {x: x + (tip === "L" ? -12 : 0), y: TOP + 84, width: CW + (tip ? 12 : 0), height: 9, fill: "#16a34a"}, g);    // green line stripe
+    el("rect", {x: x + (tip === "L" ? -12 : 0), y: TOP + 93, width: CW + (tip ? 12 : 0), height: 4, fill: "#7c3aed", opacity: .8}, g);
+    // windows with people inside (true load, as a passenger would see it)
+    const occ = Math.round(Math.min(1.1, coach.true / CAPN) * 24);
+    [x + 14, x + 98, x + 182].forEach((wx, w) => {
+      el("rect", {x: wx, y: TOP + 14, width: 56, height: 40, rx: 5, fill: "#1f3a4a"}, g);
+      for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) {
+        const idx = w + 3 * (r * 4 + q);           // fill the three windows evenly
+        if (idx < occ) el("circle", {cx: wx + 8 + q * 13, cy: TOP + 30 + r * 14, r: 5.5, fill: "#0b1210", opacity: .85}, g);
+      }
+    });
+    // two doors per coach, sliding open at the platform
+    for (const dx of [x + 74, x + 158]) {
+      el("rect", {x: dx, y: TOP + 10, width: 22, height: H - 12, fill: doorsOpen ? "#fef3c7" : "#0b1210"}, g);   // lit doorway
+      if (doorsOpen) el("text", {x: dx + 11, y: TOP + 2, "text-anchor": "middle", "font-size": 14, class: "blink"}, top).textContent = "📡";
+    }
+    // label above the coach: number, women-only, model estimate
+    const est = coach.estimated, lvl = coach.level;
+    el("rect", {x: x + 10, y: TOP - 44, width: CW - 20, height: 30, rx: 15, fill: "#0b1411", opacity: .85}, top);
+    el("rect", {x: x + 10, y: TOP - 44, width: 8, height: 30, rx: 4, fill: LVL[lvl]}, top);
+    const lab = el("text", {x: x + 26, y: TOP - 24, fill: "#fff", "font-size": 13.5, "font-weight": 800}, top);
+    lab.textContent = `Coach ${c + 1}${coach.women_only ? " ♀" : ""}`;
+    const lv = el("text", {x: x + CW - 18, y: TOP - 24, fill: LVL[lvl], "font-size": 13, "font-weight": 800, "text-anchor": "end"}, top);
+    lv.textContent = est == null ? "…" : `${est} · ${lvl.toUpperCase()}`;
+    if (coach.women_only) { el("rect", {x: x + 14, y: TOP + 62, width: 56, height: 17, rx: 8, fill: "#ec4899"}, top); el("text", {x: x + 42, y: TOP + 75, "text-anchor": "middle", fill: "#fff", "font-size": 10.5, "font-weight": 800}, top).textContent = "♀ WOMEN"; }
+    // boarding / alighting this stop
+    if (doorsOpen && t.last_move) {
+      const b = t.last_move.board[c], a = t.last_move.alight[c];
+      el("text", {x: x + CW / 2, y: TOP + H + 30, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 800, stroke: "#0b1411", "stroke-width": 3, "paint-order": "stroke"}, top).textContent = `+${b} on · −${a} off`;
+    }
+    // wheels
+    for (const wx of [x + 30, x + 62, x + CW - 62, x + CW - 30]) el("circle", {cx: wx, cy: TOP + H + 4, r: 7, fill: "#374151"}, g);
+  }
+  const open = doorsOpen ? 10 : 0;
+  document.querySelectorAll("#doors .dl").forEach(d => d.style.transform = `translateX(${-open}px)`);
+  document.querySelectorAll("#doors .dr").forEach(d => d.style.transform = `translateX(${open}px)`);
+  el("text", {x: north ? 1180 : 20, y: TOP + 50, "text-anchor": north ? "end" : "start", "font-size": 30, fill: "#0b1411", opacity: .55}, g).textContent = north ? "➜" : "⬅";
+}
+
+function drawCrowd(t) {
+  const g = $("crowd"); g.innerHTML = "";
+  if (!t || t.state === "running" || t.state === "turning") return;
+  const p = S.platforms.find(p => p.station === t.station_id && p.direction === t.direction);
+  const n = p ? p.waiting : 0, show = Math.min(48, Math.ceil(n / 6));
+  for (let i = 0; i < show; i++) {
+    const x = 100 + ((i * 211) % 1000) + rnd(i) * 14, y = 352 + (i % 3) * 7;
+    el("circle", {cx: x, cy: y - 22, r: 6, fill: ["#7c2d12", "#1e3a8a", "#831843", "#14532d", "#3f3f46"][i % 5]}, g);
+    el("rect", {x: x - 6, y: y - 15, width: 12, height: 17, rx: 4, fill: ["#ea580c", "#2563eb", "#db2777", "#16a34a", "#71717a"][i % 5]}, g);
+  }
+  if (n > 0) el("text", {x: 1180, y: 392, "text-anchor": "end", "font-size": 14, "font-weight": 800, fill: "#fff", stroke: "#0b1411", "stroke-width": 3, "paint-order": "stroke"}, g).textContent = `👥 ${n} waiting on the platform`;
+}
+
+function drawSignal(t) {
+  const g = $("signal"); g.innerHTML = "";
+  if (!t || !t.fault) return;
+  const x = t.direction === 0 ? 1150 : 50;
+  el("rect", {x: x - 9, y: 236, width: 18, height: 40, rx: 4, fill: "#111"}, g);
+  el("circle", {cx: x, cy: 248, r: 6, fill: "#ef4444", class: "blink"}, g);
+  el("rect", {x: x - 2, y: 276, width: 4, height: 54, fill: "#374151"}, g);
+}
+
+// ============================================================ render
+const INTER = {};
+let STATIONS = [];
+function render() {
+  if (!S) return;
+  $("clock").textContent = S.clock;
+  $("play").textContent = S.paused ? "▶" : "⏸";
+  document.querySelectorAll("#speed button").forEach(b => b.classList.toggle("on", b.dataset.s === S.speed));
+  document.querySelectorAll("#rain button").forEach(b => b.classList.toggle("on", +b.dataset.r === S.rain));
+  document.querySelectorAll("#surge button").forEach(b => b.classList.toggle("on", Math.abs(+b.dataset.v - S.surge) < .05));
+  $("fest").classList.toggle("on", !!S.festival);
+  $("every").classList.toggle("on", S.manual_every);
+  document.querySelectorAll("#trainTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === watch));
+  $("ctlName").textContent = watch;
+  const t = S.trains.find(x => x.id === watch);
+
+  // world positions (train fixed in the middle; the world slides past)
+  const cur = t.x * STEP;
+  $("world").style.transform = `translateX(${600 - cur}px)`;
+  $("near").style.transform = `translateX(${(600 - cur) * 0.6}px)`;
+  $("city").style.transform = `translateX(${(600 - cur) * 0.25}px)`;
+  $("rainWrap").setAttribute("display", S.rain ? "inline" : "none");
+  $("rainL").style.animationDuration = S.rain === 2 ? ".35s" : ".7s";
+  $("dim").setAttribute("opacity", [0, .18, .34][S.rain]);
+  $("festL").setAttribute("display", S.festival ? "inline" : "none");
+  drawTrain(t); drawCrowd(t); drawSignal(t);
+
+  // HUD
+  const st = {at_platform: `🚉 At ${t.station} · doors open`, boarding: `🧍 At ${t.station} · waiting for your numbers`,
+    running: `🚆 ${t.station} → ${t.next}`, turning: `↩️ Turning round at ${t.station}`, stopped: `⏹ Stopped near ${t.station}`}[t.state];
+  $("hudL").innerHTML = `<span class="pill">${esc(t.id)} towards ${esc(t.heading)}</span><span class="pill ${t.fault ? "red" : ""}">${esc(st)}</span>
+    ${t.fault ? `<span class="pill red">⚠ Held${t.fault_left != null ? `: ${t.fault_left.toFixed(1)} min left` : " until you resume it"}</span>` : ""}
+    <span class="pill ${t.delay >= 3 ? "red" : t.delay >= .75 ? "amber" : "green"}">${t.delay >= .75 ? `Now: +${t.delay.toFixed(1)} min late` : "Now: on time"}</span>
+    ${S.paused && !S.pending ? `<span class="pill">⏸ Paused</span>` : ""}`;
+  const pe = t.predicted_end;
+  $("hudR").innerHTML = pe == null ? "" : `<div class="bubble"><div style="font-size:12px;opacity:.8">🧠 ML model predicts at ${esc(t.end_station)}</div>
+    <b>${pe >= .75 ? "+" + pe.toFixed(1) + " min late" : "On time"}</b>${t.why.length ? `<div class="why">${t.why.map(w => `<span class="chip ${w.key}">${w.icon} ${esc(w.text)} +${w.minutes}m</span>`).join("")}</div>` : ""}</div>`;
+
+  renderCoachTable(t);
+  renderRoute();
+  renderLines();
+  renderSide();
+  renderBoarding();
+}
+
+function renderCoachTable(t) {
+  $("coachCard").innerHTML = `<h3>${esc(t.id)} coaches <span class="r note">real vs what the app knows</span></h3>
+    <table><tr><th>Coach</th><th>👥 Real</th><th>📡 Sensor</th><th>🧠 Model</th><th>Level</th></tr>
+    ${t.coaches.map(c => `<tr><td>${c.coach}${c.women_only ? " <span class='tag'>♀ women</span>" : ""}</td><td>${c.true}</td><td>${c.sensor}</td><td><b>${c.estimated ?? "–"}</b></td><td><span class="lvl ${c.level}">${c.level.toUpperCase()}</span></td></tr>`).join("")}</table>
+    <div class="note" style="margin-top:8px">The app never sees “Real”. Sensors miss people when a coach is packed; the model corrects for that. Model numbers update when the doors close.</div>`;
+}
+
+let fcCache = {};
+async function refreshForecast() {
+  try { fcCache[watch] = await api("/api/app/train/" + watch); } catch (e) {}
+  const d = fcCache[watch];
+  if (!d) return;
+  $("modelCard").innerHTML = `<h3>🧠 Model forecast for ${esc(watch)} <span class="r note">updates when trains move or conditions change</span></h3>
+    ${d.stops.length ? `<table><tr><th>Next stops</th><th>Timetable</th><th>Expected</th><th>Delay</th><th style="text-align:left">Why</th></tr>
+      ${d.stops.map(s => `<tr><td>${esc(s.station)}${s.connection ? ` <span class="chip" style="background:${s.connection.color};color:${s.connection.color === "#eab308" ? "#111" : "#fff"}">⇄</span>` : ""}</td><td>${s.scheduled}</td><td><b>${s.expected}</b></td>
+        <td class="${s.delay >= .5 ? "late" : "ok"}">${s.delay >= .5 ? "+" + s.delay.toFixed(1) : "on time"}</td>
+        <td style="text-align:left">${s.delay >= .5 ? s.why.slice(0, 2).map(w => `${w.icon} +${w.minutes}`).join(" ") : ""}</td></tr>`).join("")}</table>`
+      : `<div class="note">The forecast appears when ${esc(watch)} leaves its next station.</div>`}`;
+}
+
+function renderRoute() {
+  const W = 1200, x = s => 70 + s * 117, yN = 46, yS = 92;
+  let h = `<h3>Route <span class="r note">G1 and G2 on the line · ⇄ = change for another line</span></h3><svg viewBox="0 0 ${W} 150">`;
+  h += `<line x1="${x(0)}" y1="${yN}" x2="${x(9)}" y2="${yN}" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>`;
+  h += `<line x1="${x(0)}" y1="${yS}" x2="${x(9)}" y2="${yS}" stroke="#16a34a" stroke-width="6" stroke-linecap="round" opacity=".55"/>`;
+  h += `<text x="12" y="${yN + 5}" fill="#93a89f" font-size="13">N ➜</text><text x="12" y="${yS + 5}" fill="#93a89f" font-size="13">⬅ S</text>`;
+  S.stations.forEach(s => {
+    const c = s.color;
+    h += `<line x1="${x(s.id)}" y1="${yN}" x2="${x(s.id)}" y2="${yS}" stroke="#2b4a3e" stroke-width="2"/>`;
+    h += `<circle cx="${x(s.id)}" cy="${yN}" r="${c ? 9 : 6}" fill="#0b1411" stroke="${c || "#e8f1ec"}" stroke-width="3"/><circle cx="${x(s.id)}" cy="${yS}" r="${c ? 9 : 6}" fill="#0b1411" stroke="${c || "#e8f1ec"}" stroke-width="3"/>`;
+    h += `<text x="${x(s.id)}" y="${yS + 30}" text-anchor="middle" fill="#e8f1ec" font-size="12.5" font-weight="${c ? 800 : 500}">${esc(s.name.replace("Mantri Sq Sampige Rd", "Sampige Rd").replace("South End Circle", "SE Circle").replace("National College", "Natl College"))}</text>`;
+    if (c) h += `<text x="${x(s.id)}" y="${yS + 46}" text-anchor="middle" fill="${c}" font-size="11.5" font-weight="800">⇄ ${esc(s.interchange)}</text>`;
+  });
+  S.trains.forEach(t => {
+    const y = t.direction === 0 ? yN : yS, col = t.fault ? "#ef4444" : t.delay >= .5 ? "#f59e0b" : "#22c55e";
+    h += `<g style="cursor:pointer" onclick="setWatch('${t.id}')"><rect x="${x(t.x) - 24}" y="${y - 14}" width="48" height="28" rx="8" fill="${col}" stroke="${t.id === watch ? "#fff" : "none"}" stroke-width="3"/>
+      <text x="${x(t.x)}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#0b1411">${t.id}</text></g>`;
+  });
+  $("route").innerHTML = h + `</svg>`;
+}
+
+function renderLines() {
+  if (!S.connections) return;
+  const key = JSON.stringify(S.connections.map(c => [c.line_delay, c.arrivals.map(a => a.connection && a.connection.text)]));
+  if (renderLines.k === key) return; renderLines.k = key;
+  $("lines").innerHTML = S.connections.map(c => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:12px;height:12px;border-radius:50%;background:${c.color}"></span><b>${esc(c.line)}</b><span class="note">at ${esc(c.station)} · every ${c.headway} min</span></div>
+      <div class="seg" style="margin-bottom:6px">${[0, 3, 6, 10].map(v => `<button class="${Math.abs(c.line_delay - v) < .1 ? "on" : ""}" onclick="lineDelay(${c.station_id},${v})">${v ? "+" + v + " min" : "On time"}</button>`).join("")}</div>
+      ${c.arrivals.slice(0, 2).map(a => `<div class="note" style="color:${a.connection.missed || a.connection.late ? "#fca5a5" : "#bbf7d0"};margin-top:3px">${a.connection.missed || a.connection.late ? "⚠" : "✓"} <b>${esc(a.train)}</b> arrives ${a.expected}${a.delay >= .75 ? ` (+${a.delay})` : ""}: ${esc(a.connection.text)}</div>`).join("")}
+    </div>`).join("");
+}
+
+function renderSide() {
+  const t = S.trains.find(x => x.id === watch);
+  $("stopBtn").disabled = t.fault && t.fault_left == null;
+  $("goBtn").disabled = !t.fault;
+  $("boardNext").textContent = t.board_next ? `✔ ${watch} will wait at its next stop` : `🧍 Let me board people at ${watch}'s next stop`;
+  const a = S.accuracy || {};
+  $("accN").textContent = a.n ? `${a.n} checks` : "";
+  $("acc").innerHTML = a.n ? `Every prediction is checked when the train really arrives.<br>
+    <b style="color:#e8f1ec;font-size:18px">${a.model_mae} min</b> average error · baseline (“stays as late as now”) <b>${a.baseline_mae} min</b><br>
+    ${a.model_within_1}% within 1 minute` : "Waiting for trains to arrive…";
+  const lk = S.log.map(l => l.at + l.text).join();
+  if (renderSide.k !== lk) { renderSide.k = lk; $("log").innerHTML = S.log.slice(0, 8).map(l => `<div><b>${l.at}</b><span>${esc(l.text)}</span></div>`).join(""); }
+}
+
+// ============================================================ boarding (doors open → sensors → model → app)
+function renderBoarding() {
+  const box = $("boarding");
+  if (animating) return;
+  const P = S.pending;
+  if (!P) { box.style.display = "none"; boardingUI = null; return; }
+  if (watch !== P.train) setWatch(P.train);
+  if (boardingUI && boardingUI.key === P.train + P.station) return;
+  boardingUI = {key: P.train + P.station, board: P.suggest_board.slice(), alight: P.suggest_alight.slice()};
+  box.style.display = "block";
+  box.innerHTML = `<h2>🚪 ${esc(P.train)} doors open at ${esc(P.station)}</h2>
+    <div class="note">How many people get on each coach? The numbers start at what the real BMRCL ridership says would happen. Change them, then close the doors.</div>
+    <div class="coaches" id="cboxes"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn" id="bReset">Reset to usual numbers</button><button class="btn" id="bZero">Nobody boards</button>
+      <button class="btn primary big" id="bGo">🚪 Close doors &amp; depart</button></div>`;
+  drawBoxes();
+  $("bReset").onclick = () => { boardingUI.board = P.suggest_board.slice(); boardingUI.alight = P.suggest_alight.slice(); drawBoxes(); };
+  $("bZero").onclick = () => { boardingUI.board = boardingUI.board.map(() => 0); drawBoxes(); };
+  $("bGo").onclick = closeDoors;
+}
+
+function drawBoxes() {
+  const P = S.pending, U = boardingUI;
+  $("cboxes").innerHTML = P.load.map((ld, i) => {
+    const after = Math.max(0, ld - U.alight[i]) + U.board[i], f = after / P.cap, lvl = f < .3 ? "low" : f < .6 ? "medium" : "high";
+    return `<div class="cbox ${i + 1 === P.women_coach ? "women" : ""}">
+      <h4>Coach ${i + 1}${i + 1 === P.women_coach ? ` <span class="tag">♀ women only</span>` : ""}</h4>
+      <div class="note">On board now: <b style="color:#e8f1ec">${ld}</b></div>
+      <div class="fld"><span>Get off</span><input type="number" min="0" max="${ld}" value="${U.alight[i]}" data-a="${i}"></div>
+      <div class="fld"><span>Get on</span><input type="number" min="0" max="400" value="${U.board[i]}" data-b="${i}"></div>
+      <div class="quick"><button data-q="${i}" data-v="10">+10</button><button data-q="${i}" data-v="50">+50</button><button data-q="${i}" data-v="100">+100</button><button data-q="${i}" data-v="0">0</button></div>
+      <div class="meter"><i style="width:${Math.min(100, f * 100)}%;background:${LVL[lvl]}"></i></div>
+      <div class="after"><span>${after} / ${P.cap}</span><span class="lvl ${lvl}">${lvl.toUpperCase()}</span></div></div>`;
+  }).join("");
+  $("cboxes").querySelectorAll("[data-a]").forEach(e => e.onchange = () => { U.alight[+e.dataset.a] = Math.max(0, Math.min(P.load[+e.dataset.a], +e.value || 0)); drawBoxes(); });
+  $("cboxes").querySelectorAll("[data-b]").forEach(e => e.onchange = () => { U.board[+e.dataset.b] = Math.max(0, Math.min(400, +e.value || 0)); drawBoxes(); });
+  $("cboxes").querySelectorAll("[data-q]").forEach(e => e.onclick = () => { const i = +e.dataset.q, v = +e.dataset.v; U.board[i] = v ? Math.min(400, U.board[i] + v) : 0; drawBoxes(); });
+}
+
+async function closeDoors() {
+  const P = S.pending, U = boardingUI;
+  animating = true;
+  let r;
+  try { r = await api("/api/sim/board", {board: U.board, alight: U.alight}); }
+  catch (e) { animating = false; toast(e.message); return; }
+  const box = $("boarding");
+  box.innerHTML = `<h2>🚪 Doors closing at ${esc(P.station)}</h2>
+    <div class="pipeline"><div class="step" id="s1"><b>📡 Sensors counting</b><span class="note">Door sensors count people in each coach</span></div>
+      <div class="step" id="s2"><b>🧠 Model analysing</b><span class="note">Corrects people the sensors missed in crowds</span></div>
+      <div class="step" id="s3"><b>📱 Sent to the app</b><span class="note">Staff portal and app update</span></div></div>
+    <div class="res" id="resN"></div>`;
+  const cell = (i, label, n, extra = "") => `<div><div class="note">Coach ${i + 1}${i + 1 === P.women_coach ? " ♀" : ""} · ${label}</div><div class="n">${n}</div>${extra}</div>`;
+  $("s1").classList.add("on");
+  for (let k = 0; k <= 12; k++) {      // count up, like the sensors ticking
+    $("resN").innerHTML = r.sensor.map((v, i) => cell(i, "sensor", Math.round(v * k / 12))).join("");
+    await sleep(110);
+  }
+  await sleep(500);
+  $("s2").classList.add("on");
+  await sleep(700);
+  $("resN").innerHTML = r.model.map((m, i) => cell(i, "model", m.estimated,
+    `<span class="lvl ${m.level}">${m.level.toUpperCase()}</span>${m.estimated - r.sensor[i] >= 5 ? `<div class="note">sensor missed ~${m.estimated - r.sensor[i]}</div>` : ""}`)).join("");
+  await sleep(1300);
+  $("s3").classList.add("on");
+  await sleep(1300);
+  await api("/api/sim/resume", {});
+  animating = false; boardingUI = null;
+  box.style.display = "none";
+  toast(`${r.train} left ${r.station}: the app now shows the new crowding`);
+}
+
+// ============================================================ controls
+function setWatch(id) { watch = id; fcCache = {}; refreshForecast(); }
+window.setWatch = setWatch;
+async function act(path, body, msg) { try { await api(path, body); if (msg) toast(msg); poll(); refreshForecast(); } catch (e) { toast(e.message); } }
+window.lineDelay = (s, v) => act("/api/sim/conditions", {line_delay: {[s]: v}}, v ? `Connecting line +${v} min` : "Connecting line on time");
+$("play").onclick = () => act("/api/sim/speed", {paused: !S.paused});
+document.querySelectorAll("#speed button").forEach(b => b.onclick = () => act("/api/sim/speed", {speed: b.dataset.s}));
+$("restart").onclick = () => act("/api/sim/reset", {start_hour: +$("startHour").value}, "Restarted");
+document.querySelectorAll("#rain button").forEach(b => b.onclick = () => act("/api/sim/conditions", {rain: +b.dataset.r}, ["Clear skies", "Rain: the model is re-forecasting", "Heavy rain: the model is re-forecasting"][+b.dataset.r]));
+$("fest").onclick = () => act("/api/sim/conditions", {festival: !S.festival, event_name: $("festName").value}, !S.festival ? `${$("festName").value} crowds: the model is re-forecasting` : "Festival off");
+document.querySelectorAll("#surge button").forEach(b => b.onclick = () => act("/api/sim/conditions", {surge: +b.dataset.v}));
+const faultName = () => $("faultKind").selectedOptions[0].textContent;
+document.querySelectorAll("[data-hold]").forEach(b => b.onclick = () => act("/api/sim/hold", {train: watch, minutes: +b.dataset.hold, kind: $("faultKind").value}, `${faultName()} on ${watch}: held ${b.dataset.hold} min`));
+$("stopBtn").onclick = () => act("/api/sim/hold", {train: watch, kind: $("faultKind").value}, `${faultName()} on ${watch}: stopped`);
+$("goBtn").onclick = () => act("/api/sim/hold", {train: watch, resume: true}, `${watch} moving again`);
+$("boardNext").onclick = () => act("/api/sim/manual", {next_train: watch}, `${watch} will wait for you at its next stop`);
+$("every").onclick = () => act("/api/sim/manual", {every: !S.manual_every});
+document.querySelectorAll("#trainTabs button").forEach(b => b.onclick = () => setWatch(b.dataset.t));
+
+async function poll() {
+  try {
+    S = await api("/api/sim/state");
+    if (!built) {
+      STATIONS = S.stations.map(s => s.name);
+      S.stations.forEach(s => { if (s.interchange) INTER[s.id] = {line: s.interchange, color: s.color}; });
+      buildScene();
+    }
+    render();
+  } catch (e) { console.warn(e); }
+}
+poll();
+setInterval(poll, 250);
+setInterval(refreshForecast, 1500);
+refreshForecast();
+</script>
+</body>
+</html>

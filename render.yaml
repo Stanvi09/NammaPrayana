@@ -1,0 +1,20 @@
+# Render Blueprint for NammaPrayana.
+# Render builds the container from the Dockerfile in this folder, which runs: python run.py --prod
+# Render sets PORT itself; the Dockerfile already passes it to run.py.
+services:
+  - type: web
+    name: nammaprayana
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore        # closest Render region to Bengaluru
+    autoDeploy: true         # redeploy on every push to main
+    envVars:
+      # Private preview password. Render asks you for the value when you create the Blueprint.
+      # Leave it empty (or delete it later in Environment) to open the app to everyone.
+      - key: NAMMA_ACCESS_PASSWORD
+        sync: false
+      # Key BMRCL's systems would use to post live train data. Leave empty until then.
+      - key: NAMMA_FEED_KEY
+        sync: false

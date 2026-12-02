@@ -1,0 +1,38 @@
+// Festivals and public holidays that bring extra crowds to Namma Metro.
+// 2026: Karnataka Government general holiday list 2026 (DPAR notification, Nov 2025).
+// 2027: TENTATIVE dates; replace with the official list once the state publishes it.
+// crowd: "high" = big city-wide crowds (shopping, temples, Majestic bus + rail hub); "medium" = holiday traffic.
+export const FESTIVALS = [
+  {date: "2026-01-01", name: "New Year's Day", crowd: "high"},
+  {date: "2026-01-15", name: "Makara Sankranti", crowd: "high"},
+  {date: "2026-01-26", name: "Republic Day", crowd: "medium"},
+  {date: "2026-02-15", name: "Maha Shivaratri", crowd: "medium"},
+  {date: "2026-03-19", name: "Ugadi", crowd: "high"},
+  {date: "2026-03-21", name: "Khutba-e-Ramzan (Eid-ul-Fitr)", crowd: "medium"},
+  {date: "2026-03-31", name: "Mahaveera Jayanthi", crowd: "medium"},
+  {date: "2026-04-03", name: "Good Friday", crowd: "medium"},
+  {date: "2026-04-14", name: "Dr B.R. Ambedkar Jayanthi", crowd: "medium"},
+  {date: "2026-04-20", name: "Basava Jayanthi / Akshaya Tritiya", crowd: "medium"},
+  {date: "2026-05-01", name: "May Day", crowd: "medium"},
+  {date: "2026-05-28", name: "Bakrid (Eid-ul-Adha)", crowd: "medium"},
+  {date: "2026-06-26", name: "Last day of Muharram", crowd: "medium"},
+  {date: "2026-08-15", name: "Independence Day", crowd: "medium"},
+  {date: "2026-08-26", name: "Eid-e-Milad", crowd: "medium"},
+  {date: "2026-09-14", name: "Varasiddhi Vinayaka Vrata (Ganesha Chaturthi)", crowd: "high"},
+  {date: "2026-10-02", name: "Gandhi Jayanthi", crowd: "medium"},
+  {date: "2026-10-20", name: "Mahanavami / Ayudha Pooja (Dasara)", crowd: "high"},
+  {date: "2026-10-21", name: "Vijayadashami (Dasara)", crowd: "high"},
+  {date: "2026-10-25", name: "Maharshi Valmiki Jayanthi", crowd: "medium"},
+  {date: "2026-11-01", name: "Kannada Rajyotsava", crowd: "high"},
+  {date: "2026-11-10", name: "Balipadyami / Deepavali", crowd: "high"},
+  {date: "2026-11-27", name: "Kanakadasa Jayanthi", crowd: "medium"},
+  {date: "2026-12-25", name: "Christmas", crowd: "high"},
+  {date: "2026-12-31", name: "New Year's Eve", crowd: "high", note: "Evening crowds towards MG Road and Majestic"},
+  {date: "2027-01-01", name: "New Year's Day", crowd: "high", tentative: true},
+  {date: "2027-01-14", name: "Makara Sankranti", crowd: "high", tentative: true},
+  {date: "2027-01-26", name: "Republic Day", crowd: "medium"},
+  {date: "2027-03-06", name: "Maha Shivaratri", crowd: "medium", tentative: true},
+  {date: "2027-03-10", name: "Khutba-e-Ramzan (Eid-ul-Fitr)", crowd: "medium", tentative: true},
+  {date: "2027-03-26", name: "Good Friday", crowd: "medium", tentative: true},
+  {date: "2027-04-08", name: "Ugadi", crowd: "high", tentative: true},
+];

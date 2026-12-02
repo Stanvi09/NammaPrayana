@@ -1,0 +1,131 @@
+{
+  "locked_test": {
+    "baseline_mae": 2.8492813593433963,
+    "model_mae": 1.5109420156969517,
+    "model_vs_baseline_pct": 46.97111920020628,
+    "model_within_1_min": 0.798702485380117,
+    "range_coverage": 0.8059328428598378,
+    "n": 339264
+  },
+  "unseen_combination": {
+    "baseline_mae": 8.494468304844375,
+    "model_mae": 4.265985927910434,
+    "model_vs_baseline_pct": 49.77924721341826,
+    "model_within_1_min": 0.537503733572282,
+    "range_coverage": 0.49644377240143367,
+    "n": 107136,
+    "sessions": 18
+  },
+  "sensitivity": {
+    "default assumptions": {
+      "baseline_mae": 2.3751876914979246,
+      "model_mae": 1.3209162665759082,
+      "model_vs_baseline_pct": 44.38686798082616,
+      "model_within_1_min": 0.8036988213399504,
+      "range_coverage": 0.8156792803970223,
+      "n": 154752
+    },
+    "rain effect x0.5": {
+      "baseline_mae": 2.951991655162455,
+      "model_mae": 1.717473242411417,
+      "model_vs_baseline_pct": 41.819847647336914,
+      "model_within_1_min": 0.6921322964669739,
+      "range_coverage": 0.6758832565284179,
+      "n": 124992
+    },
+    "rain effect x1.5": {
+      "baseline_mae": 3.313434235039467,
+      "model_mae": 1.6411773381329482,
+      "model_vs_baseline_pct": 50.46899314380387,
+      "model_within_1_min": 0.6738104838709678,
+      "range_coverage": 0.8259005376344086,
+      "n": 148800
+    },
+    "passenger dwell cost x0.6": {
+      "baseline_mae": 2.5169707961078522,
+      "model_mae": 1.6068013581913572,
+      "model_vs_baseline_pct": 36.16130307606058,
+      "model_within_1_min": 0.7026747311827957,
+      "range_coverage": 0.6022715053763441,
+      "n": 148800
+    },
+    "passenger dwell cost x1.5": {
+      "baseline_mae": 3.8367775445478047,
+      "model_mae": 2.156682192387416,
+      "model_vs_baseline_pct": 43.78923022388574,
+      "model_within_1_min": 0.6681307603686636,
+      "range_coverage": 0.780553955453149,
+      "n": 166656
+    },
+    "demand x0.7": {
+      "baseline_mae": 2.1542223026366787,
+      "model_mae": 1.1989641830962139,
+      "model_vs_baseline_pct": 44.34352565987589,
+      "model_within_1_min": 0.7566868279569893,
+      "range_coverage": 0.7196102150537634,
+      "n": 148800
+    },
+    "demand x1.3": {
+      "baseline_mae": 3.3048482022778334,
+      "model_mae": 1.9687636376293447,
+      "model_vs_baseline_pct": 40.428016140880715,
+      "model_within_1_min": 0.7598803246484698,
+      "range_coverage": 0.8033240281224152,
+      "n": 154752
+    },
+    "faults last x0.5": {
+      "baseline_mae": 2.3982356525238266,
+      "model_mae": 0.8026077703608928,
+      "model_vs_baseline_pct": 66.5334067769256,
+      "model_within_1_min": 0.8054435483870968,
+      "range_coverage": 0.8400672043010753,
+      "n": 148800
+    },
+    "faults last x2": {
+      "baseline_mae": 5.6502976517689865,
+      "model_mae": 4.211168146987167,
+      "model_vs_baseline_pct": 25.469976866285243,
+      "model_within_1_min": 0.7421493157380255,
+      "range_coverage": 0.7487399193548387,
+      "n": 130944
+    }
+  },
+  "factor_check": {
+    "rows": 4000,
+    "accuracy": 0.65775,
+    "accuracy_model_whatif_only": 0.623,
+    "confusion": {
+      "crowding": {
+        "crowding": 1160,
+        "fault": 33,
+        "knock_on": 118,
+        "rain": 49
+      },
+      "fault": {
+        "crowding": 179,
+        "fault": 515,
+        "knock_on": 125,
+        "rain": 220
+      },
+      "knock_on": {
+        "crowding": 0,
+        "fault": 3,
+        "knock_on": 21,
+        "rain": 1
+      },
+      "none": {
+        "crowding": 93,
+        "fault": 158,
+        "knock_on": 70,
+        "rain": 51
+      },
+      "rain": {
+        "crowding": 35,
+        "fault": 107,
+        "knock_on": 127,
+        "rain": 935
+      }
+    },
+    "note": "accuracy = cause as the app shows it (reported fault + model what-if); accuracy_model_whatif_only = the what-if test alone"
+  }
+}

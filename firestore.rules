@@ -1,0 +1,39 @@
+rules_version = '2';
+// NammaPrayana Firestore rules. Paste into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function isStaff() {
+      return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid))
+        && me().role == 'employee' && me().approved == true;
+    }
+
+    // Profiles: you create and edit your own. You can't approve yourself or change your role.
+    // An admin approves staff in the console by setting approved = true.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isStaff());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.approved == false
+        && request.resource.data.role in ['customer', 'employee']
+        && request.resource.data.phone == request.auth.token.phone_number;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.approved == resource.data.approved;
+    }
+
+    // Complaints: passengers file and read their own; approved staff read and update all.
+    match /complaints/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'open';
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
+      allow update: if isStaff();
+    }
+
+    // Station announcements: anyone can read (the app works without an account); approved staff write.
+    match /announcements/{id} {
+      allow read: if true;
+      allow create, update: if isStaff();
+    }
+  }
+}

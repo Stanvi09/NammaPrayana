@@ -1,0 +1,544 @@
+{
+ "trip_times": {
+  "timetable_trip_min": 60.01,
+  "timetable_trip_arrival_to_arrival_min": 60.02,
+  "sim_trip_min_all_day": 60.79,
+  "sim_trip_min_offpeak_11_16": 60.79,
+  "sim_trip_min_peak_8_9_18_19": 60.79,
+  "old_invented_timetable_trip_min": 24.6,
+  "leg_mean_abs_diff_s": 3.7,
+  "per_leg": [
+   {
+    "leg": "Silk Institute - Thalaghattapura",
+    "km": 1.672,
+    "timetable_run_min": 1.95,
+    "sim_run_min": 1.87,
+    "diff_s": -5.1
+   },
+   {
+    "leg": "Thalaghattapura - Vajarahalli",
+    "km": 0.647,
+    "timetable_run_min": 1.408,
+    "sim_run_min": 1.35,
+    "diff_s": -3.2
+   },
+   {
+    "leg": "Vajarahalli - Doddakallasandra",
+    "km": 1.418,
+    "timetable_run_min": 1.683,
+    "sim_run_min": 1.62,
+    "diff_s": -3.9
+   },
+   {
+    "leg": "Doddakallasandra - Konanakunte Cross",
+    "km": 1.293,
+    "timetable_run_min": 1.667,
+    "sim_run_min": 1.6,
+    "diff_s": -4.3
+   },
+   {
+    "leg": "Konanakunte Cross - Yelachenahalli",
+    "km": 1.016,
+    "timetable_run_min": 1.617,
+    "sim_run_min": 1.55,
+    "diff_s": -4.0
+   },
+   {
+    "leg": "Yelachenahalli - JP Nagar",
+    "km": 1.387,
+    "timetable_run_min": 1.833,
+    "sim_run_min": 1.76,
+    "diff_s": -4.3
+   },
+   {
+    "leg": "JP Nagar - Banashankari",
+    "km": 0.871,
+    "timetable_run_min": 1.292,
+    "sim_run_min": 1.25,
+    "diff_s": -2.6
+   },
+   {
+    "leg": "Banashankari - RV Road",
+    "km": 1.284,
+    "timetable_run_min": 2.133,
+    "sim_run_min": 2.03,
+    "diff_s": -6.2
+   },
+   {
+    "leg": "RV Road - Jayanagar",
+    "km": 0.964,
+    "timetable_run_min": 1.317,
+    "sim_run_min": 1.27,
+    "diff_s": -2.6
+   },
+   {
+    "leg": "Jayanagar - South End Circle",
+    "km": 1.125,
+    "timetable_run_min": 1.425,
+    "sim_run_min": 1.37,
+    "diff_s": -3.4
+   },
+   {
+    "leg": "South End Circle - Lalbagh",
+    "km": 0.77,
+    "timetable_run_min": 1.358,
+    "sim_run_min": 1.31,
+    "diff_s": -3.1
+   },
+   {
+    "leg": "Lalbagh - National College",
+    "km": 0.892,
+    "timetable_run_min": 1.242,
+    "sim_run_min": 1.19,
+    "diff_s": -2.9
+   },
+   {
+    "leg": "National College - KR Market",
+    "km": 1.287,
+    "timetable_run_min": 1.65,
+    "sim_run_min": 1.59,
+    "diff_s": -3.8
+   },
+   {
+    "leg": "KR Market - Chickpete",
+    "km": 0.739,
+    "timetable_run_min": 1.058,
+    "sim_run_min": 1.01,
+    "diff_s": -2.7
+   },
+   {
+    "leg": "Chickpete - Majestic",
+    "km": 0.688,
+    "timetable_run_min": 1.45,
+    "sim_run_min": 1.4,
+    "diff_s": -3.0
+   },
+   {
+    "leg": "Majestic - Mantri Sq Sampige Rd",
+    "km": 1.906,
+    "timetable_run_min": 2.25,
+    "sim_run_min": 2.15,
+    "diff_s": -6.3
+   },
+   {
+    "leg": "Mantri Sq Sampige Rd - Srirampura",
+    "km": 1.216,
+    "timetable_run_min": 1.525,
+    "sim_run_min": 1.47,
+    "diff_s": -3.2
+   },
+   {
+    "leg": "Srirampura - Kuvempu Road",
+    "km": 0.737,
+    "timetable_run_min": 1.125,
+    "sim_run_min": 1.08,
+    "diff_s": -2.6
+   },
+   {
+    "leg": "Kuvempu Road - Rajajinagar",
+    "km": 1.009,
+    "timetable_run_min": 1.233,
+    "sim_run_min": 1.18,
+    "diff_s": -3.3
+   },
+   {
+    "leg": "Rajajinagar - Mahalakshmi",
+    "km": 0.771,
+    "timetable_run_min": 1.275,
+    "sim_run_min": 1.22,
+    "diff_s": -3.2
+   },
+   {
+    "leg": "Mahalakshmi - Sandal Soap Factory",
+    "km": 0.99,
+    "timetable_run_min": 1.367,
+    "sim_run_min": 1.31,
+    "diff_s": -3.4
+   },
+   {
+    "leg": "Sandal Soap Factory - Yeshwantpur",
+    "km": 1.232,
+    "timetable_run_min": 1.525,
+    "sim_run_min": 1.47,
+    "diff_s": -3.6
+   },
+   {
+    "leg": "Yeshwantpur - Goraguntepalya",
+    "km": 1.019,
+    "timetable_run_min": 1.608,
+    "sim_run_min": 1.54,
+    "diff_s": -3.8
+   },
+   {
+    "leg": "Goraguntepalya - Peenya",
+    "km": 1.354,
+    "timetable_run_min": 1.433,
+    "sim_run_min": 1.37,
+    "diff_s": -3.6
+   },
+   {
+    "leg": "Peenya - Peenya Industry",
+    "km": 0.545,
+    "timetable_run_min": 1.35,
+    "sim_run_min": 1.29,
+    "diff_s": -3.4
+   },
+   {
+    "leg": "Peenya Industry - Jalahalli",
+    "km": 0.807,
+    "timetable_run_min": 1.117,
+    "sim_run_min": 1.07,
+    "diff_s": -2.6
+   },
+   {
+    "leg": "Jalahalli - Dasarahalli",
+    "km": 0.905,
+    "timetable_run_min": 1.325,
+    "sim_run_min": 1.27,
+    "diff_s": -3.4
+   },
+   {
+    "leg": "Dasarahalli - Nagasandra",
+    "km": 1.448,
+    "timetable_run_min": 1.992,
+    "sim_run_min": 1.91,
+    "diff_s": -4.8
+   },
+   {
+    "leg": "Nagasandra - Manjunathanagara",
+    "km": 0.697,
+    "timetable_run_min": 1.05,
+    "sim_run_min": 1.01,
+    "diff_s": -2.7
+   },
+   {
+    "leg": "Manjunathanagara - Chikkabidarakallu",
+    "km": 0.57,
+    "timetable_run_min": 1.158,
+    "sim_run_min": 1.11,
+    "diff_s": -3.1
+   },
+   {
+    "leg": "Chikkabidarakallu - Madavara",
+    "km": 1.884,
+    "timetable_run_min": 2.333,
+    "sim_run_min": 2.24,
+    "diff_s": -5.5
+   }
+  ],
+  "by_hour": {
+   "6": {
+    "trip_min": 60.78,
+    "mean_dwell_min": 0.37
+   },
+   "7": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.39
+   },
+   "8": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "9": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "10": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.39
+   },
+   "11": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "12": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "13": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "14": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "15": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "16": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.41
+   },
+   "17": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "18": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.4
+   },
+   "19": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.38
+   },
+   "20": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.37
+   },
+   "21": {
+    "trip_min": 60.79,
+    "mean_dwell_min": 0.36
+   },
+   "22": {
+    "trip_min": 60.78,
+    "mean_dwell_min": 0.36
+   }
+  },
+  "timetable_dwell_min": 0.433,
+  "sim_scheduled_trip_min": 60.87,
+  "sim_dwell_by_station_13h": {
+   "Silk Institute": 0.35,
+   "Thalaghattapura": 0.32,
+   "Vajarahalli": 0.34,
+   "Doddakallasandra": 0.34,
+   "Konanakunte Cross": 0.39,
+   "Yelachenahalli": 0.38,
+   "JP Nagar": 0.38,
+   "Banashankari": 0.39,
+   "RV Road": 0.54,
+   "Jayanagar": 0.4,
+   "South End Circle": 0.36,
+   "Lalbagh": 0.36,
+   "National College": 0.4,
+   "KR Market": 0.37,
+   "Chickpete": 0.39,
+   "Majestic": 1.1,
+   "Mantri Sq Sampige Rd": 0.42,
+   "Srirampura": 0.35,
+   "Kuvempu Road": 0.34,
+   "Rajajinagar": 0.39,
+   "Mahalakshmi": 0.37,
+   "Sandal Soap Factory": 0.38,
+   "Yeshwantpur": 0.42,
+   "Goraguntepalya": 0.36,
+   "Peenya": 0.33,
+   "Peenya Industry": 0.32,
+   "Jalahalli": 0.37,
+   "Dasarahalli": 0.39,
+   "Nagasandra": 0.38,
+   "Manjunathanagara": 0.31,
+   "Chikkabidarakallu": 0.33,
+   "Madavara": 0.36
+  }
+ },
+ "entries": {
+  "platform_hours_compared": 381,
+  "median_abs_pct_error": 26.1,
+  "mean_abs_pct_error": 40.3,
+  "correlation": 0.909,
+  "daily_total_sim_vs_rti_pct": -1.1,
+  "by_station": {
+   "Silk Institute": {
+    "sim": 7412,
+    "rti": 7489
+   },
+   "Thalaghattapura": {
+    "sim": 3056,
+    "rti": 3100
+   },
+   "Vajarahalli": {
+    "sim": 5460,
+    "rti": 5547
+   },
+   "Doddakallasandra": {
+    "sim": 5276,
+    "rti": 5365
+   },
+   "Konanakunte Cross": {
+    "sim": 11402,
+    "rti": 11531
+   },
+   "Yelachenahalli": {
+    "sim": 9648,
+    "rti": 9796
+   },
+   "JP Nagar": {
+    "sim": 9534,
+    "rti": 9649
+   },
+   "Banashankari": {
+    "sim": 9667,
+    "rti": 9785
+   },
+   "RV Road": {
+    "sim": 29475,
+    "rti": 29892
+   },
+   "Jayanagar": {
+    "sim": 10504,
+    "rti": 10637
+   },
+   "South End Circle": {
+    "sim": 6275,
+    "rti": 6382
+   },
+   "Lalbagh": {
+    "sim": 5829,
+    "rti": 5931
+   },
+   "National College": {
+    "sim": 10297,
+    "rti": 10483
+   },
+   "KR Market": {
+    "sim": 7036,
+    "rti": 7124
+   },
+   "Chickpete": {
+    "sim": 7958,
+    "rti": 8092
+   },
+   "Majestic": {
+    "sim": 44928,
+    "rti": 45140
+   },
+   "Mantri Sq Sampige Rd": {
+    "sim": 3722,
+    "rti": 3715
+   },
+   "Srirampura": {
+    "sim": 1120,
+    "rti": 1120
+   },
+   "Kuvempu Road": {
+    "sim": 1180,
+    "rti": 1189
+   },
+   "Rajajinagar": {
+    "sim": 3187,
+    "rti": 3209
+   },
+   "Mahalakshmi": {
+    "sim": 1683,
+    "rti": 1706
+   },
+   "Sandal Soap Factory": {
+    "sim": 3231,
+    "rti": 3240
+   },
+   "Yeshwantpur": {
+    "sim": 2344,
+    "rti": 2281
+   },
+   "Goraguntepalya": {
+    "sim": 1517,
+    "rti": 1530
+   },
+   "Peenya": {
+    "sim": 449,
+    "rti": 457
+   },
+   "Peenya Industry": {
+    "sim": 188,
+    "rti": 205
+   },
+   "Jalahalli": {
+    "sim": 562,
+    "rti": 602
+   },
+   "Dasarahalli": {
+    "sim": 308,
+    "rti": 332
+   },
+   "Nagasandra": {
+    "sim": 155,
+    "rti": 138
+   },
+   "Manjunathanagara": {
+    "sim": 25,
+    "rti": 27
+   },
+   "Chikkabidarakallu": {
+    "sim": 3,
+    "rti": 5
+   }
+  },
+  "by_hour": {
+   "6": {
+    "sim": 1984,
+    "rti": 1519
+   },
+   "7": {
+    "sim": 5191,
+    "rti": 4215
+   },
+   "8": {
+    "sim": 12888,
+    "rti": 11066
+   },
+   "9": {
+    "sim": 20933,
+    "rti": 18326
+   },
+   "10": {
+    "sim": 17462,
+    "rti": 15749
+   },
+   "11": {
+    "sim": 11576,
+    "rti": 10582
+   },
+   "12": {
+    "sim": 10035,
+    "rti": 9769
+   },
+   "13": {
+    "sim": 9677,
+    "rti": 9778
+   },
+   "14": {
+    "sim": 10635,
+    "rti": 11395
+   },
+   "15": {
+    "sim": 9678,
+    "rti": 10572
+   },
+   "16": {
+    "sim": 11146,
+    "rti": 12210
+   },
+   "17": {
+    "sim": 14419,
+    "rti": 16068
+   },
+   "18": {
+    "sim": 18191,
+    "rti": 19730
+   },
+   "19": {
+    "sim": 20386,
+    "rti": 22424
+   },
+   "20": {
+    "sim": 14819,
+    "rti": 16466
+   },
+   "21": {
+    "sim": 9249,
+    "rti": 9994
+   },
+   "22": {
+    "sim": 5167,
+    "rti": 5843
+   }
+  },
+  "peak_left_behind_mean": -0.0
+ },
+ "sources": {
+  "timetable": "Unofficial BMRCL GTFS (github.com/Vonter/bmrcl-gtfs, ODbL): BMRCL published timetable + OpenStreetMap stations/shape. Intermediate-station times are estimated by the GTFS author.",
+  "ridership": "BMRCL hourly ridership (RTI), Aug-Sep 2025, github.com/Vonter/bmrcl-ridership-hourly (ODbL). Corridor flows from 2025-08-11 on (Yellow Line open)."
+ }
+}

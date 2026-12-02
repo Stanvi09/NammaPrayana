@@ -1,0 +1,176 @@
+{
+ "data": "BMRCL station-hourly entries (RTI), github.com/Vonter/bmrcl-ridership-hourly (ODbL)",
+ "train": "2025-08-01 .. 2025-09-14",
+ "test": "2025-09-15 .. 2025-09-30 (time split, never trained on)",
+ "holidays_found": [
+  "2025-08-08",
+  "2025-08-15",
+  "2025-09-05"
+ ],
+ "horizon": "next hour (the data is hourly)",
+ "all_stations": {
+  "model": {
+   "mae": 49.1,
+   "wape_pct": 9.5,
+   "n": 22576
+  },
+  "same_hour_last_week": {
+   "mae": 58.3,
+   "wape_pct": 11.3,
+   "n": 22576
+  },
+  "usual_for_hour_and_day": {
+   "mae": 56.9,
+   "wape_pct": 11.0,
+   "n": 22576
+  }
+ },
+ "corridor_stations": {
+  "model": {
+   "mae": 54.8,
+   "wape_pct": 9.7,
+   "n": 8704
+  },
+  "same_hour_last_week": {
+   "mae": 64.6,
+   "wape_pct": 11.4,
+   "n": 8704
+  },
+  "usual_for_hour_and_day": {
+   "mae": 62.9,
+   "wape_pct": 11.1,
+   "n": 8704
+  }
+ },
+ "by_corridor_station": {
+  "Banashankari": {
+   "model_wape": 9.2,
+   "last_week_wape": 11.7
+  },
+  "Chickpete": {
+   "model_wape": 9.4,
+   "last_week_wape": 11.1
+  },
+  "Chikkabidarakallu": {
+   "model_wape": 9.9,
+   "last_week_wape": 11.9
+  },
+  "Dasarahalli": {
+   "model_wape": 8.0,
+   "last_week_wape": 10.1
+  },
+  "Doddakallasandra": {
+   "model_wape": 10.3,
+   "last_week_wape": 11.2
+  },
+  "Goraguntepalya": {
+   "model_wape": 8.5,
+   "last_week_wape": 10.0
+  },
+  "Jalahalli": {
+   "model_wape": 9.9,
+   "last_week_wape": 12.0
+  },
+  "Jaya Prakash Nagar": {
+   "model_wape": 7.5,
+   "last_week_wape": 8.7
+  },
+  "Jayanagar": {
+   "model_wape": 7.7,
+   "last_week_wape": 8.3
+  },
+  "Konanakunte Cross": {
+   "model_wape": 8.1,
+   "last_week_wape": 9.7
+  },
+  "Krishna Rajendra Market": {
+   "model_wape": 9.8,
+   "last_week_wape": 13.0
+  },
+  "Lalbagh": {
+   "model_wape": 11.7,
+   "last_week_wape": 10.4
+  },
+  "Madavara": {
+   "model_wape": 26.6,
+   "last_week_wape": 38.5
+  },
+  "Mahakavi Kuvempu Road": {
+   "model_wape": 7.0,
+   "last_week_wape": 8.7
+  },
+  "Mahalakshmi": {
+   "model_wape": 10.2,
+   "last_week_wape": 9.9
+  },
+  "Manjunathanagara": {
+   "model_wape": 17.7,
+   "last_week_wape": 20.7
+  },
+  "Mantri Square Sampige Road": {
+   "model_wape": 7.0,
+   "last_week_wape": 9.0
+  },
+  "Nadaprabhu Kempegowda Station, Majestic": {
+   "model_wape": 7.5,
+   "last_week_wape": 8.8
+  },
+  "Nagasandra": {
+   "model_wape": 9.0,
+   "last_week_wape": 10.6
+  },
+  "National College": {
+   "model_wape": 9.5,
+   "last_week_wape": 10.2
+  },
+  "Peenya": {
+   "model_wape": 9.9,
+   "last_week_wape": 11.7
+  },
+  "Peenya Industry": {
+   "model_wape": 11.3,
+   "last_week_wape": 13.7
+  },
+  "Rajajinagar": {
+   "model_wape": 6.7,
+   "last_week_wape": 7.6
+  },
+  "Rashtreeya Vidyalaya Road": {
+   "model_wape": 8.9,
+   "last_week_wape": 10.0
+  },
+  "Sandal Soap Factory": {
+   "model_wape": 7.9,
+   "last_week_wape": 9.3
+  },
+  "Silk Institute": {
+   "model_wape": 12.0,
+   "last_week_wape": 13.6
+  },
+  "South End Circle": {
+   "model_wape": 8.9,
+   "last_week_wape": 9.9
+  },
+  "Srirampura": {
+   "model_wape": 7.7,
+   "last_week_wape": 9.0
+  },
+  "Thalaghattapura": {
+   "model_wape": 12.3,
+   "last_week_wape": 14.6
+  },
+  "Vajarahalli": {
+   "model_wape": 12.0,
+   "last_week_wape": 11.5
+  },
+  "Yelachenahalli": {
+   "model_wape": 8.5,
+   "last_week_wape": 10.6
+  },
+  "Yeshwantpur": {
+   "model_wape": 18.8,
+   "last_week_wape": 20.6
+  }
+ },
+ "improvement_vs_last_week_pct": 15.9
+}

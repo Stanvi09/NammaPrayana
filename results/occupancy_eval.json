@@ -1,0 +1,24 @@
+{
+  "test_rows": 49152,
+  "raw_sensor": {
+    "mae_people": 18.0,
+    "band_accuracy_pct": 96.5,
+    "high_recall_pct": 94.8
+  },
+  "model": {
+    "mae_people": 4.6,
+    "band_accuracy_pct": 97.5,
+    "high_recall_pct": 98.9
+  },
+  "crowded_coaches_only": {
+    "raw_sensor_mae_people": 36.5,
+    "model_mae_people": 4.2,
+    "n": 20067
+  },
+  "bands": {
+    "low": "< 30% of 300",
+    "medium": "30-60%",
+    "high": ">= 60%"
+  },
+  "note": "Trained on SIMULATED sensor pairs. Replace make_pairs() with hardware/BMRCL ground truth."
+}

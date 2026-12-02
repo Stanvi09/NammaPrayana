@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Local demo data (logins and complaints typed in demo mode)
+data/demo_store.json
+# Secrets: never commit these
+.env
+*.key
+firebase-service-account*.json
+
+# Training data: big (~350 MB for the whole Green Line). Rebuild it with: python model/simulator.py
+data/sim_laps.csv

@@ -1,0 +1,16 @@
+# Not needed by the running app (only for rebuilding models or for tests)
+.git
+.venv
+**/__pycache__
+.pytest_cache
+tests
+results/e2e
+data/sim_laps.csv
+data/bmrcl-ridership-hourly
+data/bmrcl-gtfs
+data/demo_store.json
+web/control
+# Secrets never go into the image
+.env
+*.key
+firebase-service-account*.json

@@ -1,0 +1,97 @@
+[
+ {
+  "check": "3D page loads on the live sim",
+  "pass": true,
+  "detail": "FOLLOWING G1 \u00b7 TOWARDS MADAVARA\nAt Silk Institute\nOn time now"
+ },
+ {
+  "check": "Fault -> app Delays shows 'Train software fault'",
+  "pass": true,
+  "detail": "2.5 s after the click"
+ },
+ {
+  "check": "App shows the predicted delay for G1",
+  "pass": true,
+  "detail": "Expected at Madavara | +4.9 min"
+ },
+ {
+  "check": "3D ML card names the fault",
+  "pass": true,
+  "detail": "ML FORECAST \u00b7 AT MADAVARA | +4.9 min at trip end | \ud83d\udcbb Train software fault +5.0"
+ },
+ {
+  "check": "Your numbers were applied when the doors closed",
+  "pass": true,
+  "detail": "coach 2 boarded 103 at Thalaghattapura (suggested 3)"
+ },
+ {
+  "check": "Staff Coaches page: coach 2 fuller",
+  "pass": true,
+  "detail": "Vajarahalli: coach 2 6 -> 104 people"
+ },
+ {
+  "check": "Staff page shows the sensor count from this stop",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Trip planner crowding changes",
+  "pass": true,
+  "detail": "G1 coach 2 at Konanakunte Cross: 17 -> 107 people"
+ },
+ {
+  "check": "App Delays shows the rain",
+  "pass": true,
+  "detail": "Delays of up to 8 min Heavy rain Rush hour"
+ },
+ {
+  "check": "App forecast reacts to rain + festival",
+  "pass": true,
+  "detail": "G1 predicted at trip end 2.3 -> 15.5 min"
+ },
+ {
+  "check": "3D ML card updates",
+  "pass": true,
+  "detail": "ML FORECAST \u00b7 AT MADAVARA | +15.5 min at trip end | \ud83c\udf89 Festival crowds +7.8 \u00b7 \ud83c\udf27\ufe0f Rain +7.5"
+ },
+ {
+  "check": "3D line card says 'sent to app'",
+  "pass": true,
+  "detail": "SENT TO APP \u2713 | Festival crowds on | App shows G1: \ud83d\udcbb Train software fault (reported) \u00b7 +15.5 min at Madavara | \ud83c\udf89 Festival crowds +7.8 \u00b7 \ud83c\udf27\ufe0f Rain +7.5"
+ },
+ {
+  "check": "More drawer opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Local event (Lalbagh Flower Show) shows in the app",
+  "pass": true,
+  "detail": "Delays of up to 16 min Heavy rain Festival Lalbagh Flower Show at Lalbagh Rush hour"
+ },
+ {
+  "check": "Day type switch (Sunday timetable + ridership)",
+  "pass": true,
+  "detail": "normal \u00b7 sunday \u00b7 train every 10 min"
+ },
+ {
+  "check": "Demand forecast API (real ridership) beats 'same hour last week'",
+  "pass": true,
+  "detail": "9.7% vs 11.4% error; next hour Majestic 2312 entries"
+ },
+ {
+  "check": "Whole-line view shows the station names",
+  "pass": true,
+  "detail": "26 of 32 visible"
+ },
+ {
+  "check": "Click a train to follow it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "No console errors",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NammaPrayana · 3D simulation</title>
+<link rel="icon" href="/static/app/icon.svg">
+<link rel="stylesheet" href="/static/sim/sim.css">
+<script type="importmap">{"imports": {"three": "/static/vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="wrap">
+  <header id="toolbar">
+    <div class="brand"><span class="dot"></span>NammaPrayana <small>Green Line simulation</small></div>
+    <div class="tools">
+      <div class="grp">
+        <button id="play" class="tb" title="Play / pause">⏸</button>
+        <select id="speed" class="tb" title="Speed">
+          <option value="live">Live · IST</option>
+          <option value="slow">Slow</option><option value="normal">Normal</option>
+          <option value="fast">Fast</option><option value="faster">Faster</option>
+        </select>
+      </div>
+      <button id="rain" class="tb">🌧 Rain: off</button>
+      <button id="fest" class="tb">🎉 Festival: off</button>
+      <div class="pop-wrap">
+        <button id="faultBtn" class="tb">⚠ Fault</button>
+        <div id="faultMenu" class="pop" hidden>
+          <div class="pop-h">Fault on <b id="faultTrain">G1</b></div>
+          <label class="lbl">Type</label>
+          <div class="chips" id="faultKinds"></div>
+          <label class="lbl">How long</label>
+          <div class="chips" id="faultDur">
+            <button data-min="typical" class="on">Typical</button><button data-min="2">2 min</button><button data-min="5">5 min</button>
+            <button data-min="10">10 min</button><button data-min="20">20 min</button><button data-min="">Until I resume</button>
+          </div>
+          <div class="pop-f">
+            <button id="faultGo" class="btn red">Start fault</button>
+            <button id="faultClear" class="btn ghost" hidden>Clear fault</button>
+          </div>
+        </div>
+      </div>
+      <button id="restart" class="tb">↺ Restart</button>
+      <button id="moreBtn" class="tb">☰ More</button>
+    </div>
+    <div class="clock"><span id="clock">--:--</span><small id="clockSub"></small></div>
+  </header>
+
+  <main id="scene">
+    <div id="labels"></div>
+    <div id="camBtns">
+      <button id="camWhole" class="cam">Whole line</button>
+      <button id="camFollow" class="cam" hidden>Follow G1</button>
+    </div>
+    <div id="loading">Loading the line…</div>
+    <div id="legend" hidden><span><i style="background:#0f3b2a"></i>elevated station</span><span><i style="background:#26343a"></i>underground station</span><span><i style="background:#7c3aed"></i>Purple Line</span><span><i style="background:#eab308"></i>Yellow Line</span><span class="muted">real alignment: OpenStreetMap</span></div>
+
+    <section id="board" hidden>
+      <div class="bh">
+        <div><b id="bTitle">G1 at RV Road</b> <span id="bSub" class="muted"></span></div>
+        <div class="bh-r">
+          <button class="chip" data-preset="suggested">Suggested</button>
+          <button class="chip" data-preset="rush">Rush hour</button>
+          <button class="chip" data-preset="festival">Festival</button>
+          <button id="bDone" class="btn">Done</button>
+        </div>
+      </div>
+      <div id="bRows"></div>
+      <div id="bRes" hidden></div>
+    </section>
+
+    <section id="strip" hidden>
+      <div class="step" id="s1"><span class="n">1</span><div><b>Sensors counted</b><small id="s1v"></small></div></div>
+      <div class="arrow">→</div>
+      <div class="step" id="s2"><span class="n">2</span><div><b>Model corrected</b><small id="s2v"></small></div></div>
+      <div class="arrow">→</div>
+      <div class="step" id="s3"><span class="n">3</span><div><b>Sent to app ✓</b><small id="s3v">Coaches + trip planner</small></div></div>
+    </section>
+  </main>
+
+  <footer id="cards">
+    <div class="card" id="c1">
+      <div class="lbl">FOLLOWED TRAIN</div>
+      <div class="big" id="c1Where">–</div>
+      <div class="sub" id="c1Delay">–</div>
+    </div>
+    <div class="card" id="c2">
+      <div class="lbl">ML FORECAST <span id="c2End"></span></div>
+      <div class="big" id="c2Pred">–</div>
+      <div class="sub" id="c2Why">–</div>
+    </div>
+    <div class="card" id="c3">
+      <div class="lbl" id="c3Lbl">THE LINE</div>
+      <div class="big" id="c3Main">–</div>
+      <div class="sub" id="c3Sub">–</div>
+    </div>
+  </footer>
+</div>
+
+<aside id="drawer" aria-hidden="true">
+  <div class="dh"><b>More controls</b><button id="drawerClose" class="x" aria-label="Close">✕</button></div>
+  <div class="dbody">
+    <section>
+      <h3>Boarding when the followed train stops</h3>
+      <div class="seg" id="boardMode">
+        <button data-mode="wait" class="on">Stop at every station</button>
+        <button data-mode="run">Keep running</button>
+      </div>
+      <p class="hint" id="boardModeHint">The followed train stops at every station and waits for you: set the numbers, press Board, then Resume.</p>
+      <label class="tgl"><input type="checkbox" id="boardOn" checked> Show the coach boarding panel</label>
+      <label class="tgl"><input type="checkbox" id="every"> Pause every train at every stop</label>
+    </section>
+    <section>
+      <h3>Day (real ridership + timetable)</h3>
+      <div class="seg" id="daySeg">
+        <button data-day="weekday">Weekday</button><button data-day="saturday">Saturday</button><button data-day="sunday">Sunday</button>
+      </div>
+    </section>
+    <section>
+      <h3>Local events</h3>
+      <div id="events" class="evs"></div>
+      <p class="hint">Extra crowds at one station during the event's hours. Sizes are assumptions until BMRCL event-day counts are available.</p>
+    </section>
+    <section>
+      <h3>Restart at</h3>
+      <div class="row"><select id="startHour"></select><button id="restart2" class="btn">↺ Restart</button></div>
+    </section>
+    <section>
+      <h3>Crowd level</h3>
+      <div class="seg" id="surge">
+        <button data-v="1">Normal</button><button data-v="1.5">Busy ×1.5</button><button data-v="2">Packed ×2</button>
+      </div>
+    </section>
+    <section>
+      <h3>Connecting lines</h3>
+      <div id="lineDelays"></div>
+    </section>
+    <section>
+      <h3>Add people to a platform</h3>
+      <div class="row">
+        <select id="paxSt"></select>
+        <select id="paxDir"><option value="0">northbound</option><option value="1">southbound</option></select>
+      </div>
+      <div class="row"><button class="btn" data-pax="50">+50</button><button class="btn" data-pax="100">+100</button><button class="btn" data-pax="300">+300</button></div>
+    </section>
+    <section>
+      <h3>Platform colour</h3>
+      <p class="hint" style="margin-top:0"><span class="sw2" style="background:#e4e4df"></span>quiet
+        <span class="sw2" style="background:#f1d79c"></span>busy <span class="sw2" style="background:#f2b394"></span>very busy:
+        people expected to enter in the next hour, from an ML model trained on real BMRCL ridership (vs. each station's own usual hours).</p>
+    </section>
+    <section>
+      <h3>Model accuracy</h3>
+      <div id="acc" class="acc"></div>
+    </section>
+    <section>
+      <h3>Event log</h3>
+      <ol id="log" class="log"></ol>
+    </section>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+<script type="module" src="/static/sim/sim.js"></script>
+</body>
+</html>

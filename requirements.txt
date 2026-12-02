@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn==1.8.0
+joblib
+pytest
+httpx            # used by the tests

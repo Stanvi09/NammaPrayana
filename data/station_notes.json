@@ -1,0 +1,5 @@
+{
+  "_how": "Landmarks you have checked on the ground, shown next to each gate in the app. Station id (see data/network.json) -> gate letter -> a short note. Only add what you have seen yourself. Then run: python model/build_network.py",
+  "_example": {"KGWA": {"A": "City Railway Station side", "C": "KSRTC bus stand"}},
+  "gates": {}
+}
