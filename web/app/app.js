@@ -1612,7 +1612,9 @@ ACT.reportsDone = () => { S.cf = {step: 0}; VIEWS.help(); setTimeout(() => $("my
 function ticketCard(c, staff) {
   const cat = CATS[c.category] || CATS.other, d = c.details || {}, urgent = c.urgent && c.status !== "resolved";
   const extra = [d.where && t(d.where), d.equipment && t(d.equipment), d.item, d.train && t("Train") + " " + d.train, d.cardLast4 && t("Card") + " ••" + d.cardLast4].filter(Boolean).join(" · ");
-  return `<div class="card ticket ${c.status} ${urgent ? "urgent" : ""} ${S.fresh.has(c.id) ? "fresh" : ""}">
+  // flash a new report once only: the list is redrawn on every poll, and replaying the flash each time made it blink
+  const fresh = S.fresh.has(c.id); if (fresh) S.fresh.delete(c.id);
+  return `<div class="card ticket ${c.status} ${urgent ? "urgent" : ""} ${fresh ? "fresh" : ""}">
     <div class="between" style="align-items:flex-start"><div class="row" style="align-items:flex-start"><span class="cic">${icon(cat.icon)}</span><div><b>${esc(t(cat.label))}</b>${urgent ? ` <span class="pill urgent">${t("Urgent")}</span>` : ""}<div class="small muted">${esc(c.ref)} · ${esc(stByName(c.stationName))} · ${ago(c.createdAt)}</div></div></div>
       <span class="pill ${c.status}">${t(STATUS_TXT[c.status] || c.status)}</span></div>
     <div style="margin-top:10px">${esc(c.description)}</div>
@@ -1811,10 +1813,22 @@ function renderStaffList() {
   const F = S.cFilter, all = S.complaints;
   ["open", "in_progress", "resolved"].forEach(k => { const c = $("cnt-" + k); if (c) c.textContent = all.filter(x => x.status === k).length || ""; });
   const list = all.filter(c => F.status === "all" || c.status === F.status).sort((a, b) => (b.urgent && b.status !== "resolved") - (a.urgent && a.status !== "resolved") || b.createdAt - a.createdAt);
-  // don't clobber a note being typed
-  if (document.activeElement && document.activeElement.id?.startsWith("nn-") && document.activeElement.value) return;
+  // don't redraw while staff are using a card (status dropdown open, note being typed, Update being pressed):
+  // redrawing closed the dropdown and reset it every few seconds, so reports couldn't be handled
+  const a = document.activeElement;
+  if (a && a !== document.body && el.contains(a) && /^(SELECT|INPUT|TEXTAREA|BUTTON)$/.test(a.tagName)) { S.cPending = true; return; }
+  // redraw only when something actually changed, so the list stays still between polls
+  const key = JSON.stringify([F.status, list.map(c => [c.id, c.status, c.urgent, (c.updates || []).length, ago(c.createdAt)])]);
+  if (key === S.cKey && !el.querySelector(".skel") && !S.cPending) return;
+  S.cKey = key; S.cPending = false;
+  // keep any status/note the staff member picked but hasn't sent yet
+  const drafts = {};
+  el.querySelectorAll("[id^=ns-], [id^=nn-]").forEach(f => { if (f.id.startsWith("nn-") ? f.value : f.dataset.touched) drafts[f.id] = f.value; });
   el.innerHTML = list.length ? list.map(c => ticketCard(c, true)).join("")
     : `<div class="card">${empty("checkCircle", F.status === "open" ? t("No open reports") : t("Nothing here"), F.status === "open" ? t("All caught up. New reports appear here straight away.") : "")}</div>`;
+  Object.entries(drafts).forEach(([id, v]) => { const f = $(id); if (f) { f.value = v; if (id.startsWith("ns-")) f.dataset.touched = "1"; } });
+  el.querySelectorAll("[id^=ns-]").forEach(f => f.addEventListener("change", () => { f.dataset.touched = "1"; }));
+  if (!el.dataset.blurHook) { el.dataset.blurHook = "1"; el.addEventListener("focusout", () => setTimeout(() => { if (S.cPending && !el.contains(document.activeElement)) renderStaffList(); }, 0)); }
 }
 ACT.cScope = el => { S.cFilter.scope = el.dataset.v; VIEWS.complaints(); };
 ACT.cStatus = el => { S.cFilter.status = el.dataset.v; document.querySelectorAll("[data-act=cStatus]").forEach(b => b.classList.toggle("on", b === el)); renderStaffList(); };
